@@ -130,9 +130,12 @@ from poorman_handshake.asymmetric.utils import verify_RSA
 
 
 def signed_by(public_key, envelope):
-    return verify_RSA(public_key,
-                      pybase64.b64decode(envelope.get("ciphertext", "")),
-                      pybase64.b64decode(envelope.get("signature", "")))
+    try:
+        ciphertext = pybase64.b64decode(envelope.get("ciphertext", ""))
+        signature = pybase64.b64decode(envelope.get("signature", ""))
+    except (TypeError, ValueError):
+        return False
+    return verify_RSA(public_key, ciphertext, signature)
 
 
 def on_reply(reply):
@@ -148,7 +151,7 @@ def on_reply(reply):
                                 payload={"cmd": "ack", "deposit_ids": ids}))
 ```
 
-This function prints only a message that the sender signed. Its `ack` also removes each refused message. The signature covers the ciphertext only.
+This function prints only a message that the sender signed. Its `ack` also removes each refused message. The signature covers the ciphertext only. A signed message that the script cannot decrypt, such as one for a different public key, still raises an error, and the script then sends no `ack`.
 
 ---
 [← Set up a node](setup.md) · [Home](index.md) · [Security →](security.md)

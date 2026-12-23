@@ -17,7 +17,7 @@ uv pip install -U --prerelease=allow hivemind-core "hivemind-rendezvous>=2.0.0a1
 
 The prereleases are necessary, because hivemind-core 4.0.0 has no mailbox. hivemind-core does not enable a mailbox from a `hivemind-rendezvous` release older than 2.0.0a1.
 
-Set the block in `~/.config/hivemind-core/server.json`, and keep the other keys of the file:
+Set the block in `~/.config/hivemind-core/server.json`, and keep the other keys of the file. The first start of hivemind-core writes this file. If the file does not exist, create it with this block only, and hivemind-core uses its defaults for the other keys:
 
 ```json
 {

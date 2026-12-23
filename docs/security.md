@@ -23,7 +23,7 @@ The mailbox is not addressed by public key. A client states its public key itsel
 - It does not tell the recipient who sent a message. `sign_key` adds a signature to the envelope, but `hybrid_decrypt` does not check it. The recipient must [check the sender](use.md#check-the-sender).
 - It does not limit who deposits. Each client of the node can leave mail for each access key, also with no `allow-msg` grant. It can fill a mailbox to its limit, and it can make mailboxes until the node holds 4096.
 - It does not notify the recipient. The recipient must connect and collect.
-- It does not keep mail for more than seven days.
+- It does not delete mail on time. A message expires after seven days at the latest, and the node does not return an expired message. The storage file keeps it until a later request on the node deletes it.
 - It does not move mail between nodes. The sender and the recipient must use the same node. Each reply from hivemind-core names the node in `mailbox_node`.
 
 ---
