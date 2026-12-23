@@ -24,7 +24,7 @@ sequenceDiagram
 ## Quickstart
 
 ```bash
-uv pip install --prerelease=allow "hivemind-rendezvous>=2.0.0a1"
+uv pip install -U --prerelease=allow hivemind-core "hivemind-rendezvous>=2.0.0a1"
 ```
 
 ```json
@@ -35,6 +35,8 @@ uv pip install --prerelease=allow "hivemind-rendezvous>=2.0.0a1"
   }
 }
 ```
+
+Set the block in the `server.json` of hivemind-core and restart it. [Set up a node](setup.md) gives each step.
 
 ## Pages
 

@@ -16,15 +16,16 @@ The store-and-forward mailbox that hivemind-core loads when `rendezvous.enabled`
 
 ```bash
 uv venv
-uv pip install --prerelease=allow -e ".[dev]"
-uv run pytest test/
+uv pip install --python .venv/bin/python --prerelease=allow -e ".[dev]"
+.venv/bin/pytest test/
 ```
 
 ## Rules
 
-- The mailbox of `collect` and `ack` is the access key of the connection. Do not let a request name it.
+- `collect` and `ack` use the mailbox of the access key of the connection. A request cannot name a mailbox.
 - `collect` does not delete. Only `ack` does.
 - Accept `INTERCOM` only, and do not read its payload.
-- Check the limits inside the lock of the store.
+- Check the count limits inside the lock of the store.
 - hivemind-core calls `RendezvousMailbox(max_pending_per_mailbox=...)` and `handle(message, owner)`. Keep both.
+- hivemind-core reads `VERSION_MAJOR`, `VERSION_MINOR` and `VERSION_BUILD` from `version.py`. Keep these names.
 - Tests give the store a temporary `data_dir`.

@@ -11,13 +11,13 @@ A mailbox on a HiveMind node, for two nodes that are never online at the same ti
 
 ## Quickstart
 
-Install the package on the node that holds mail:
+On the node that holds mail, install hivemind-core and this package (Python 3.11 or later):
 
 ```bash
-uv pip install --prerelease=allow "hivemind-rendezvous>=2.0.0a1"
+uv pip install -U --prerelease=allow hivemind-core "hivemind-rendezvous>=2.0.0a1"
 ```
 
-Add this to `~/.config/hivemind-core/server.json` and restart hivemind-core:
+Set this block in `~/.config/hivemind-core/server.json`, keep the other keys, and restart hivemind-core:
 
 ```json
 {
@@ -38,6 +38,7 @@ The log shows `rendezvous mailbox enabled`.
 | [Send and collect mail](docs/use.md) | the two client scripts |
 | [Security](docs/security.md) | who can do what, and what the node cannot do |
 | [Reference](docs/reference.md) | commands, replies, limits and storage |
+| [HiveMind community docs: discovery](https://jarbashivemind.github.io/HiveMind-community-docs/concepts/discovery/) | where the mailbox fits in a HiveMind mesh |
 
 ## License
 
