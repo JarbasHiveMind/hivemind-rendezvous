@@ -1,25 +1,30 @@
-# hivemind-rendezvous
+# hivemind-rendezvous documentation
+<!-- agent-hint
+covers: the reading order of the docs and one line for each page
+source: docs/
+generated: no
+verify: diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(grep -o '([a-z0-9-]*\.md)' docs/index.md | tr -d '()' | sort -u)
+see: ../README.md
+-->
 
-A store-and-forward dead drop for HiveMind nodes that are never online at the
-same time.
+A node with this package holds mail for other nodes. It serves the `RENDEZVOUS` message type of HiveMind.
 
-A rendezvous node is an ordinary [hivemind-core](https://github.com/JarbasHiveMind/HiveMind-core)
-node with this package installed and `rendezvous.enabled` set. It serves the
-`RENDEZVOUS` message type over the listener that already accepts clients, so
-being a rendezvous point costs no extra port, service or credential.
-
-## Pages
-
-- [How it works](how-it-works.md) — the three commands, delivery semantics, and
-  what the hive session already guarantees
-- [Examples](examples.md) — depositing and collecting from a satellite
+```mermaid
+sequenceDiagram
+    participant A as Sender
+    participant R as Rendezvous node
+    participant B as Recipient
+    A->>R: deposit for B
+    Note over R: B is not connected
+    B->>R: collect
+    R->>B: messages
+    B->>R: ack
+```
 
 ## Quickstart
 
-On the node that should hold mail:
-
 ```bash
-pip install hivemind-rendezvous
+uv pip install -U --prerelease=allow hivemind-core "hivemind-rendezvous>=2.0.0a1"
 ```
 
 ```json
@@ -31,8 +36,13 @@ pip install hivemind-rendezvous
 }
 ```
 
-Restart hivemind-core. The log line `rendezvous mailbox enabled` confirms it.
+Set the block in the `server.json` of hivemind-core and restart it. [Set up a node](setup.md) gives each step.
 
----
+## Pages
 
-[Home](index.md) · [How it works →](how-it-works.md)
+| Page | What you get there |
+| :--- | :--- |
+| [Set up a node](setup.md) | install, enable and check a rendezvous node |
+| [Send and collect mail](use.md) | the two client scripts |
+| [Security](security.md) | who can do what, and what the node cannot do |
+| [Reference](reference.md) | commands, replies, limits and storage |
